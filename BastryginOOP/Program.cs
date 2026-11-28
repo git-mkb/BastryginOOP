@@ -4,6 +4,8 @@
     {
         static void Main(string[] args)
         {
+            // Приветствие
+            System.Console.WriteLine("Привет МИР!");
         }
     }
 }
