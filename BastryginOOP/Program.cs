@@ -4,6 +4,8 @@
     {
         static void Main(string[] args)
         {
+            // Чтобы консоль не закрывалась сразу
+            System.Console.ReadLine();
         }
     }
 }
