@@ -41,6 +41,7 @@ namespace BastryginOOP
             /// </summary>
             list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
             UpdateLists(list1, list2);
+            Console.WriteLine("\nБыл добавлен новый человек в спиок 1!");
 
             /// <summary>
             /// Добавление 2-го человека из списка 1 в конец списка 2
@@ -48,17 +49,50 @@ namespace BastryginOOP
             Person secondPerson = list1[1];
             list2.Add(secondPerson);
             UpdateLists(list1, list2);            
-            Console.WriteLine($"\nВторой человек из списка 1 " +
-                $"добавлен в конец списка 2");
-            Console.WriteLine($"Индекс человека в списке 1: " +
-                $"{list1.IndexOf(secondPerson)}");
-            Console.WriteLine($"Индекс человека в списке 2: " +
-                $"{list2.IndexOf(secondPerson)}");
+            Console.WriteLine("\n2-ой человек из списка 1 " +
+                $"добавлен в конец списка 2!");
+            Console.WriteLine("\nИндекс этого человека в списке 1:");
+            Console.WriteLine(list1.IndexOf(secondPerson));
+            Console.WriteLine("Индекс этого человека в списке 2:");
+            Console.WriteLine(list2.IndexOf(secondPerson));
             Console.WriteLine("Это один и тот же объект?");
             if (list1[list1.IndexOf(secondPerson)] == 
                 list2[list2.IndexOf(secondPerson)])
             {
                 Console.WriteLine("Да");
+            }
+
+            /// <summary>
+            /// Удаление 2-го человека из списка 1
+            /// </summary>
+            list1.RemoveAt(1);
+            UpdateLists(list1, list2);            
+            Console.WriteLine("\n2-ой человек из списка 1 был удален!");
+            Console.WriteLine("\nИндекс этого человека в списке 1:");
+            if (list1.IndexOf(secondPerson) < 0)
+            {
+                Console.WriteLine("Отстутствует");
+            }
+            else
+            {
+                Console.WriteLine(list1.IndexOf(secondPerson));
+            }
+            
+            Console.WriteLine("Индекс этого человека в списке 2:");
+            if (list2.IndexOf(secondPerson) < 0)
+            {
+                Console.WriteLine("Отстутствует");
+            }
+            else
+            {
+                Console.WriteLine(list2.IndexOf(secondPerson));
+            }
+
+            if (list1.IndexOf(secondPerson) < 0 && 
+                list2.IndexOf(secondPerson) >= 0)
+            {
+                Console.WriteLine("Человек отсутствует в списке 1, " +
+                    "но есть в списке 2");
             }
         }
 
