@@ -76,9 +76,10 @@ namespace BastryginOOP
         }
 
         /// <summary>
-        /// Конструктор класса
+        /// Конструктор класса Person
         /// </summary>
-        public Person(string firstName, string lastName, int age, Gender gender)
+        public Person(string firstName, string lastName, 
+            int age, Gender gender)
         {
             FirstName = firstName;
             LastName = lastName;
@@ -88,7 +89,7 @@ namespace BastryginOOP
     }
 
     /// <summary>
-    /// Перечисление для выбора пола человека
+    /// Перечисление для выбора пола
     /// </summary>
     public enum Gender
     {
