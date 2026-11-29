@@ -3,7 +3,7 @@
 namespace BastryginOOP
 {
     /// <summary>
-    /// Класс, описывающий человека.
+    /// Класс, описывающий человека
     /// </summary>
     public class Person
     {
