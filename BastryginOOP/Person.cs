@@ -76,6 +76,21 @@ namespace BastryginOOP
         }
 
         /// <summary>
+        /// Пол на русском
+        /// </summary>
+        public string GenderString
+        {
+            get
+            {
+                if (Gender == Gender.Male)
+                {
+                    return "Мужской";
+                }
+                return "Женский";
+            }
+        }
+
+        /// <summary>
         /// Конструктор класса Person
         /// </summary>
         public Person(string firstName, string lastName, 
@@ -85,6 +100,15 @@ namespace BastryginOOP
             LastName = lastName;
             Age = age;
             Gender = gender;
+        }
+
+        /// <summary>
+        /// Вывод информации о человеке
+        /// </summary>
+        public void Print()
+        {
+            Console.WriteLine($"Имя:{LastName}, Фамилия: {FirstName}, " +
+                $"Возраст: {Age}, Пол: {GenderString}");
         }
     }
 

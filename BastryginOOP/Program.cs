@@ -29,6 +29,12 @@ namespace BastryginOOP
             list2.Add(new Person("Мария", "Кузнецова", 28, Gender.Female));
             list2.Add(new Person("Алексей", "Смирнов", 35, Gender.Male));
             list2.Add(new Person("Елена", "Попова", 27, Gender.Female));
+
+            /// <summary>
+            /// Вывод содержимого списков
+            /// </summary>
+            list1.Print("Список 1:");
+            list2.Print("Список 2:");
         }
     }
 }

@@ -50,8 +50,8 @@ namespace BastryginOOP
         /// <summary>
         /// Удаление элемента списка
         /// </summary>
-        /// <param name="person">Объект класса Person.</param>
-        /// <returns>True, если удаление прошло успешно.</returns>
+        /// <param name="person">Объект класса Person</param>
+        /// <returns>True, если удаление прошло успешно</returns>
         public bool Remove(Person person)
         {
             int index = IndexOf(person);
@@ -66,7 +66,7 @@ namespace BastryginOOP
         /// <summary>
         /// Удаление элемента списка по индексу
         /// </summary>
-        /// <param name="index">Индекс элемента.</param>
+        /// <param name="index">Индекс элемента</param>
         public void RemoveAt(int index)
         {          
             for (int i = index; i < _count - 1; i++)
@@ -80,7 +80,7 @@ namespace BastryginOOP
         /// <summary>
         /// Получение элемента по индексу
         /// </summary>
-        /// <param name="index">Индекс элемента.</param>
+        /// <param name="index">Индекс элемента</param>
         /// <returns>Объект Person.</returns>
         public Person this[int index]
         {
@@ -94,7 +94,7 @@ namespace BastryginOOP
         /// Поиск индекса элемента в списке
         /// </summary>
         /// <param name="person">Объект Person.</param>
-        /// <returns>Индекс элемента или -1, если не найден.</returns>
+        /// <returns>Индекс элемента или -1, если не найден</returns>
         public int IndexOf(Person person)
         {
             for (int i = 0; i < _count; i++)
@@ -108,11 +108,24 @@ namespace BastryginOOP
         }
 
         /// <summary>
-        /// Очистка списка.
+        /// Очистка списка
         /// </summary>
         public void Clear()
         {
             _count = 0;
-        }  
+        }
+
+        /// <summary>
+        /// Вывод содержимого списка
+        /// </summary>
+        /// <param name="title">Заголовок списка</param>
+        public void Print(string title)
+        {
+            Console.WriteLine($"\n{title}");
+            for (int i = 0; i < Count; i++)
+            {
+                _items[i].Print();
+            }
+        }
     }
 }
