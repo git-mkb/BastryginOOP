@@ -22,8 +22,7 @@ namespace BastryginOOP
             list1.Add(new Person("Иван", "Иванов", 25, Gender.Male));
             list1.Add(new Person("Петр", "Петров", 30, Gender.Male));
             list1.Add(new Person("Анна", "Сидорова", 22, Gender.Female));
-            list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
-
+            
             /// <summary>
             /// Заполнение второго списка
             /// </summary> 
@@ -37,6 +36,20 @@ namespace BastryginOOP
             list1.Print("Список 1:");
             list2.Print("Список 2:");
 
+            /// <summary>
+            /// Добавление нового человека
+            /// </summary>
+            list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
+
+            /// <summary>
+            /// Вывод содержимого обновленных списков
+            /// </summary>
+            Console.WriteLine("Списки были изменены, нажмите любую клавшиу, " +
+                "чтобы увидеть обновленные списки");
+            Console.ReadKey();
+            Console.Clear();
+            list1.Print("Список 1:");
+            list2.Print("Список 2:");
         }
     }
 }
