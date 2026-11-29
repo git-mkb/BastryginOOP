@@ -100,8 +100,21 @@ namespace BastryginOOP
             /// </summary>
             list2.Clear();
             UpdateLists(list1, list2);
-            Console.WriteLine($"\nСписок 2 очищен. Количество элементов: {list2.Count}");
-            Console.WriteLine($"Список 1 не изменился. Количество элементов: {list1.Count}");
+            Console.WriteLine($"\nСписок 2 очищен. " +
+                $"Количество элементов: {list2.Count}");
+            Console.WriteLine($"Список 1 не изменился. " +
+                $"Количество элементов: {list1.Count}");
+
+            /// <summary>
+            /// Пользовательский ввод данных
+            /// </summary>
+            Console.WriteLine("\nДля пользовательского ввода нажмите " +
+                "любую клавишу");
+            Console.ReadKey();
+            Console.Clear();
+            Person newPerson = Person.ReadFromConsole();
+            Console.WriteLine("\nДобавлен новый человек:");
+            newPerson.Print();
         }
 
     /// <summary>
@@ -109,8 +122,8 @@ namespace BastryginOOP
     /// </summary>   
     private static void UpdateLists(PersonList list1, PersonList list2)
         {
-            Console.WriteLine("\nСписки были изменены, нажмите любую клавишу, " +
-                "чтобы увидеть обновленные списки");
+            Console.WriteLine("\nСписки были изменены, нажмите любую " +
+                "клавишу,чтобы увидеть обновленные списки!");
             Console.ReadKey();
             Console.Clear();
             Console.WriteLine("Обновленные списки:");

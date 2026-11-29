@@ -103,6 +103,33 @@ namespace BastryginOOP
         }
 
         /// <summary>
+        /// Считывание данных о человеке с клавиатуры
+        /// </summary>
+        /// <returns>Новый объект Person.</returns>
+        public static Person ReadFromConsole()
+        {
+            Console.WriteLine("\nПользовательский ввод данных!");
+            Console.Write("Введите имя: ");
+            string firstName = Console.ReadLine();
+            Console.Write("Введите фамилию: ");
+            string lastName = Console.ReadLine();
+            Console.Write("Введите возраст: ");
+            int age = int.Parse(Console.ReadLine());
+            Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
+            Gender gender;
+            string genderInput = Console.ReadLine();
+            if (genderInput == "1")
+            {
+                gender = Gender.Male;
+            }
+            else
+            {
+                gender = Gender.Female;
+            }
+            return new Person(firstName, lastName, age, gender);
+        }
+
+        /// <summary>
         /// Вывод информации о человеке
         /// </summary>
         public void Print()
