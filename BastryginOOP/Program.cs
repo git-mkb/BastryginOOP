@@ -94,6 +94,14 @@ namespace BastryginOOP
                 Console.WriteLine("Человек отсутствует в списке 1, " +
                     "но есть в списке 2");
             }
+
+            /// <summary>
+            /// Очистка списка 2
+            /// </summary>
+            list2.Clear();
+            UpdateLists(list1, list2);
+            Console.WriteLine($"\nСписок 2 очищен. Количество элементов: {list2.Count}");
+            Console.WriteLine($"Список 1 не изменился. Количество элементов: {list1.Count}");
         }
 
     /// <summary>
