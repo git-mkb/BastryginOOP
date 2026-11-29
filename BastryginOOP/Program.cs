@@ -40,14 +40,19 @@ namespace BastryginOOP
             /// Добавление нового человека
             /// </summary>
             list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
+            UpdateLists(list1, list2);
+        }
 
-            /// <summary>
-            /// Вывод содержимого обновленных списков
-            /// </summary>
-            Console.WriteLine("Списки были изменены, нажмите любую клавшиу, " +
+    /// <summary>
+    /// Вывод содержимого обновленных списков
+    /// </summary>   
+    private static void UpdateLists(PersonList list1, PersonList list2)
+        {
+            Console.WriteLine("\nСписки были изменены, нажмите любую клавишу, " +
                 "чтобы увидеть обновленные списки");
             Console.ReadKey();
             Console.Clear();
+            Console.WriteLine("Обновленные списки:");
             list1.Print("Список 1:");
             list2.Print("Список 2:");
         }
