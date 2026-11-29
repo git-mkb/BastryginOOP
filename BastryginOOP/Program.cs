@@ -41,6 +41,25 @@ namespace BastryginOOP
             /// </summary>
             list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
             UpdateLists(list1, list2);
+
+            /// <summary>
+            /// Добавление 2-го человека из списка 1 в конец списка 2
+            /// </summary>
+            Person secondPerson = list1[1];
+            list2.Add(secondPerson);
+            UpdateLists(list1, list2);            
+            Console.WriteLine($"\nВторой человек из списка 1 " +
+                $"добавлен в конец списка 2");
+            Console.WriteLine($"Индекс человека в списке 1: " +
+                $"{list1.IndexOf(secondPerson)}");
+            Console.WriteLine($"Индекс человека в списке 2: " +
+                $"{list2.IndexOf(secondPerson)}");
+            Console.WriteLine("Это один и тот же объект?");
+            if (list1[list1.IndexOf(secondPerson)] == 
+                list2[list2.IndexOf(secondPerson)])
+            {
+                Console.WriteLine("Да");
+            }
         }
 
     /// <summary>
