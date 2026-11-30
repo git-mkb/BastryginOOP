@@ -109,7 +109,6 @@ namespace PersonLib
         /// <summary>
         /// Вывод содержимого списка
         /// </summary>
-        /// <param name="title">Заголовок списка</param>
         public void Print(string title)
         {
             Console.WriteLine($"\n{title}");

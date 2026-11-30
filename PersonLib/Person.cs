@@ -133,8 +133,26 @@ namespace PersonLib
         /// </summary>
         public void Print()
         {
-            Console.WriteLine($"Имя: {LastName}, Фамилия: {FirstName}, " +
+            Console.WriteLine($"Фамилия: {LastName}, Имя: {FirstName}, " +
                 $"Возраст: {Age}, Пол: {GenderString}");
+        }
+
+        /// <summary>
+        /// Создание случайного человека
+        /// </summary>
+        public static Person GetRandomPerson()
+        {
+            Random rnd = new Random();
+            // Массивы для случайного выбора
+            string[] firstNames = { "Иван", "Петр", "Анна", "Мария", "Алексей", "Елена", "Дмитрий", "Ольга" };
+            string[] lastNames = { "Иванов", "Петров", "Сидорова", "Кузнецова", "Смирнов", "Попова", "Волков", "Соколова" };
+
+            // Выбираем случайные данные
+            string firstName = firstNames[rnd.Next(firstNames.Length)];
+            string lastName = lastNames[rnd.Next(lastNames.Length)];
+            int age = rnd.Next(18, 100);
+            Gender gender = (Gender)rnd.Next(0, 2);
+            return new Person(firstName, lastName, age, gender);
         }
     }
 }

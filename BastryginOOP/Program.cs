@@ -10,42 +10,30 @@ namespace BastryginOOP
         private static void Main(string[] args)
         {
 
-            /// <summary>
-            /// Создание 2 пустых списков (массивов)
-            /// </summary>
+            // Создание 2 пустых списков (массивов)
             PersonList list1 = new PersonList();
             PersonList list2 = new PersonList();
 
-            /// <summary>
-            /// Заполнение первого списка
-            /// </summary>             
+            // Заполнение первого списка            
             list1.Add(new Person("Иван", "Иванов", 25, Gender.Male));
             list1.Add(new Person("Петр", "Петров", 30, Gender.Male));
             list1.Add(new Person("Анна", "Сидорова", 22, Gender.Female));
             
-            /// <summary>
-            /// Заполнение второго списка
-            /// </summary> 
+            // Заполнение второго списка
             list2.Add(new Person("Мария", "Кузнецова", 28, Gender.Female));
             list2.Add(new Person("Алексей", "Смирнов", 35, Gender.Male));
             list2.Add(new Person("Елена", "Попова", 27, Gender.Female));
 
-            /// <summary>
-            /// Вывод содержимого списков
-            /// </summary>
+            // Вывод содержимого списков
             list1.Print("Список 1:");
             list2.Print("Список 2:");
-
-            /// <summary>
-            /// Добавление нового человека
-            /// </summary>
+                
+            // Добавление нового человека
             list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
             UpdateLists(list1, list2);
             Console.WriteLine("\nБыл добавлен новый человек в спиок 1!");
-
-            /// <summary>
-            /// Добавление 2-го человека из списка 1 в конец списка 2
-            /// </summary>
+              
+            // Добавление 2-го человека из списка 1 в конец списка 2            
             Person secondPerson = list1[1];
             list2.Add(secondPerson);
             UpdateLists(list1, list2);            
@@ -62,9 +50,7 @@ namespace BastryginOOP
                 Console.WriteLine("Да");
             }
 
-            /// <summary>
-            /// Удаление 2-го человека из списка 1
-            /// </summary>
+            // Удаление 2-го человека из списка 1 
             list1.RemoveAt(1);
             UpdateLists(list1, list2);            
             Console.WriteLine("\n2-ой человек из списка 1 был удален!");
@@ -94,10 +80,8 @@ namespace BastryginOOP
                 Console.WriteLine("Человек отсутствует в списке 1, " +
                     "но есть в списке 2");
             }
-
-            /// <summary>
+              
             /// Очистка списка 2
-            /// </summary>
             list2.Clear();
             UpdateLists(list1, list2);
             Console.WriteLine($"\nСписок 2 очищен. " +
@@ -105,9 +89,7 @@ namespace BastryginOOP
             Console.WriteLine($"Список 1 не изменился. " +
                 $"Количество элементов: {list1.Count}");
 
-            /// <summary>
             /// Пользовательский ввод данных
-            /// </summary>
             Console.WriteLine("\nДля пользовательского ввода нажмите " +
                 "любую клавишу");
             Console.ReadKey();
@@ -115,6 +97,15 @@ namespace BastryginOOP
             Person newPerson = Person.ReadFromConsole();
             Console.WriteLine("\nДобавлен новый человек:");
             newPerson.Print();
+
+            // Случайный ввод данных
+            Console.WriteLine("\nДля случайного ввода нажмите " +
+                "любую клавишу");
+            Console.ReadKey();
+            Console.Clear();
+            Person randomPerson = Person.GetRandomPerson();
+            Console.WriteLine("Случайный человек: ");
+            randomPerson.Print();
         }
 
     /// <summary>
