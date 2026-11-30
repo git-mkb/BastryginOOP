@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 
 namespace PersonLib
 {
@@ -109,13 +110,33 @@ namespace PersonLib
         {
             Console.WriteLine("\nПользовательский ввод данных!");
 
-            // Ввод имени
+            // Ввод имени с проверкой
             Console.Write("Введите имя: ");
-            string firstName = Console.ReadLine();
+            string firstName;
+            while (true)
+            {
+                firstName = Console.ReadLine();
+                if (Regex.IsMatch(firstName, @"^[А-Яа-яA-Za-z\-]+$"))
+                {
+                    break;
+                }
+                Console.WriteLine("Ошибка: имя должно содержать " +
+                    "только русские или английские буквы.");
+            }
 
-            // Ввод фамилии
+            // Ввод фамилии с проверкой
             Console.Write("Введите фамилию: ");
-            string lastName = Console.ReadLine();
+            string lastName;
+            while (true)
+            {
+                lastName = Console.ReadLine();
+                if (Regex.IsMatch(lastName, @"^[А-Яа-яA-Za-z\-]+$"))
+                {
+                    break;
+                }
+                Console.WriteLine("Ошибка: фамилия должна содержать " +
+                    "только русские или английские буквы.");
+            }
 
             // Ввод возраста с проверкой
             Console.Write("Введите возраст: ");
