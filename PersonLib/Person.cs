@@ -118,10 +118,11 @@ namespace PersonLib
                 firstName = Console.ReadLine();
                 if (Regex.IsMatch(firstName, @"^[А-Яа-яA-Za-z\-]+$"))
                 {
+                    firstName = Title(firstName);
                     break;
                 }
-                Console.WriteLine("Ошибка: имя должно содержать " +
-                    "только русские или английские буквы.");
+                Console.WriteLine("Ошибка: имя должно содержать только" +
+                    " русские или английские буквы. Попробуйте снова.");
             }
 
             // Ввод фамилии с проверкой
@@ -132,10 +133,11 @@ namespace PersonLib
                 lastName = Console.ReadLine();
                 if (Regex.IsMatch(lastName, @"^[А-Яа-яA-Za-z\-]+$"))
                 {
+                    lastName = Title(lastName);
                     break;
                 }
-                Console.WriteLine("Ошибка: фамилия должна содержать " +
-                    "только русские или английские буквы.");
+                Console.WriteLine("Ошибка: фамилия должна содержать только" +
+                    " русские или английские буквы. Попробуйте снова.");
             }
 
             // Ввод возраста с проверкой
@@ -203,6 +205,24 @@ namespace PersonLib
             int age = rnd.Next(0, 1000);
             Gender gender = (Gender)rnd.Next(0, 2);
             return new Person(firstName, lastName, age, gender);
+        }
+
+        /// <summary>
+        /// Преобразование первой буквы имени и фамилии в заглавную
+        /// </summary>
+        private static string Title(string input)
+        {            
+            // Разбиваем двойное имя/фамилию, сохраняя разделитель
+            string[] parts = Regex.Split(input, @"([\-])");
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (char.IsLetter(parts[i][0]))
+                {
+                    // Первая буква заглавная, остальные строчные
+                    parts[i] = char.ToUpper(parts[i][0]) + parts[i].Substring(1).ToLower();
+                }
+            }
+            return string.Concat(parts);
         }
     }
 }
