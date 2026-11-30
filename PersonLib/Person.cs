@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace BastryginOOP
+namespace PersonLib
 {
     /// <summary>
     /// Класс, описывающий человека
@@ -25,7 +25,7 @@ namespace BastryginOOP
                 return _firstName;
             }
             set
-            {              
+            {
                 _firstName = value;
             }
         }
@@ -93,7 +93,7 @@ namespace BastryginOOP
         /// <summary>
         /// Конструктор класса Person
         /// </summary>
-        public Person(string firstName, string lastName, 
+        public Person(string firstName, string lastName,
             int age, Gender gender)
         {
             FirstName = firstName;
@@ -105,7 +105,6 @@ namespace BastryginOOP
         /// <summary>
         /// Считывание данных о человеке с клавиатуры
         /// </summary>
-        /// <returns>Новый объект Person.</returns>
         public static Person ReadFromConsole()
         {
             Console.WriteLine("\nПользовательский ввод данных!");
@@ -134,17 +133,8 @@ namespace BastryginOOP
         /// </summary>
         public void Print()
         {
-            Console.WriteLine($"Имя:{LastName}, Фамилия: {FirstName}, " +
+            Console.WriteLine($"Имя: {LastName}, Фамилия: {FirstName}, " +
                 $"Возраст: {Age}, Пол: {GenderString}");
         }
-    }
-
-    /// <summary>
-    /// Перечисление для выбора пола
-    /// </summary>
-    public enum Gender
-    {
-        Male,
-        Female
     }
 }

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="BastryginOOP/BastryginOOP.csproj" />
+  <Project Path="PersonLib/PersonLib.csproj" Id="a902018e-a8ee-4bab-b675-208d53be09bb" />
 </Solution>
