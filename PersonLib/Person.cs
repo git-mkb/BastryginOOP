@@ -110,54 +110,60 @@ namespace PersonLib
         {
             Console.WriteLine("\nПользовательский ввод данных!");
 
-            // Ввод имени с проверкой
-            Console.Write("Введите имя: ");
+            // Ввод имени с проверкой            
             string firstName;
             while (true)
             {
+                Console.Write("Введите имя: ");
                 firstName = Console.ReadLine();
-                if (Regex.IsMatch(firstName, @"^[А-Яа-яA-Za-z\-]+$"))
+                if (IsValidName(firstName) is true)
                 {
                     firstName = Title(firstName);
                     break;
                 }
-                Console.WriteLine("Ошибка: имя должно содержать только" +
-                    " русские или английские буквы. Попробуйте снова.");
+                Console.WriteLine("Ошибка: Допустимы только русские " +
+                    "и английские буквы, дефис. Попробуйте снова.");
             }
 
-            // Ввод фамилии с проверкой
-            Console.Write("Введите фамилию: ");
+            // Ввод фамилии с проверкой            
             string lastName;
             while (true)
             {
+                Console.Write("Введите фамилию: ");
                 lastName = Console.ReadLine();
-                if (Regex.IsMatch(lastName, @"^[А-Яа-яA-Za-z\-]+$"))
+                if (IsValidName(lastName) is false)
+                {
+                    Console.WriteLine("Ошибка: Допустимы только русские " +
+                    "и английские буквы, дефис. Попробуйте снова.");
+                    continue;
+                }
+
+                if (IsSameLanguage(firstName, lastName) is true)
                 {
                     lastName = Title(lastName);
                     break;
                 }
-                Console.WriteLine("Ошибка: фамилия должна содержать только" +
-                    " русские или английские буквы. Попробуйте снова.");
+                Console.WriteLine("Ошибка: Имя и фамилия должны " +
+                    "быть на одном языке. Попробуйте снова.");
             }
 
-            // Ввод возраста с проверкой
-            Console.Write("Введите возраст: ");
+            // Ввод возраста с проверкой            
             int age;
             while (true)
             {
-                // Проверка отсутствия символов
-                if (!int.TryParse(Console.ReadLine(), out age))
+                Console.Write("Введите возраст: ");
+                string input = Console.ReadLine();
+                if (!IsValidAge(input, out age))
                 {
                     Console.WriteLine("Ошибка: возраст должен быть" +
                         " числом. Попробуйте снова.");
                     continue;
                 }
 
-                // Проверка неотрицательного возраста
-                if (age < 0)
+                if (IsNonNegativeAge(age) is false)
                 {
-                    Console.WriteLine("Ошибка: возраст не может " +
-                        "быть отрицательным. Попробуйте снова.");
+                    Console.WriteLine("Ошибка: возраст не может быть" +
+                        " отрицательным. Попробуйте снова.");
                     continue;
                 }
                 break;
@@ -194,9 +200,9 @@ namespace PersonLib
         {
             Random rnd = new Random();
             // Массивы для случайного выбора
-            string[] firstNames = { "Иван", "Петр", "Анна", "Мария", 
+            string[] firstNames = { "Иван", "Петр", "Анна", "Мария",
                 "Алексей", "Елена", "Дмитрий", "Ольга" };
-            string[] lastNames = { "Иванов", "Петров", "Сидорова", 
+            string[] lastNames = { "Иванов", "Петров", "Сидорова",
                 "Кузнецова", "Смирнов", "Попова", "Волков", "Соколова" };
 
             // Выбираем случайные данные
@@ -208,10 +214,30 @@ namespace PersonLib
         }
 
         /// <summary>
+        /// Проверка имени и фамилии на русские и английские буквы, дефис 
+        /// </summary>
+        private static bool
+            IsValidName(string input)
+        {
+            // Только русские и английские буквы, дефис
+            return Regex.IsMatch(input, @"^[А-Яа-яA-Za-z\-]+$");            
+        }
+
+        /// <summary>
+        /// Проверка, что имя и фамилия на одном языке
+        /// </summary>
+        private static bool IsSameLanguage(string firstName, string lastName)
+        {
+            bool firstNameRussian = Regex.IsMatch(firstName, @"[А-Яа-я]");
+            bool lastNameRussian = Regex.IsMatch(lastName, @"[А-Яа-я]");
+            return firstNameRussian == lastNameRussian;            
+        }
+
+        /// <summary>
         /// Преобразование первой буквы имени и фамилии в заглавную
         /// </summary>
         private static string Title(string input)
-        {            
+        {
             // Разбиваем двойное имя/фамилию, сохраняя разделитель
             string[] parts = Regex.Split(input, @"([\-])");
             for (int i = 0; i < parts.Length; i++)
@@ -219,10 +245,27 @@ namespace PersonLib
                 if (char.IsLetter(parts[i][0]))
                 {
                     // Первая буква заглавная, остальные строчные
-                    parts[i] = char.ToUpper(parts[i][0]) + parts[i].Substring(1).ToLower();
+                    parts[i] = char.ToUpper(parts[i][0]) +
+                        parts[i].Substring(1).ToLower();
                 }
             }
             return string.Concat(parts);
+        }
+
+        /// <summary>
+        /// Проверка отсутствия строковых символов в возрасте
+        /// </summary>
+        private static bool IsValidAge(string input, out int age)
+        {
+            return int.TryParse(input, out age);
+        }
+
+        /// <summary>
+        /// Проверка неотрицательности возраста
+        /// </summary>
+        private static bool IsNonNegativeAge(int age)
+        {
+            return age >= 0;
         }
     }
 }
