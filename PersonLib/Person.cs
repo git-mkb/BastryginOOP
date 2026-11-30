@@ -108,12 +108,31 @@ namespace PersonLib
         public static Person ReadFromConsole()
         {
             Console.WriteLine("\nПользовательский ввод данных!");
+
+            // Ввод имени
             Console.Write("Введите имя: ");
             string firstName = Console.ReadLine();
+
+            // Ввод фамилии
             Console.Write("Введите фамилию: ");
             string lastName = Console.ReadLine();
-            Console.Write("Введите возраст: ");
-            int age = int.Parse(Console.ReadLine());
+                                   
+            // Ввод возраста с проверкой
+            int age;
+            while (true)
+            {
+                Console.Write("Введите возраст: ");
+                age = int.Parse(Console.ReadLine());
+
+                if (age < 0)
+                {
+                    Console.WriteLine("Ошибка: возраст не может быть отрицательным. Попробуйте снова.");
+                    continue;
+                }
+                break;
+            }
+
+            // Ввод пола
             Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
             Gender gender;
             string genderInput = Console.ReadLine();
@@ -133,7 +152,7 @@ namespace PersonLib
         /// </summary>
         public void Print()
         {
-            Console.WriteLine($"Фамилия: {LastName}, Имя: {FirstName}, " +
+            Console.WriteLine($"Имя: {FirstName}, Фамилия: {LastName}, " +
                 $"Возраст: {Age}, Пол: {GenderString}");
         }
 
@@ -144,13 +163,15 @@ namespace PersonLib
         {
             Random rnd = new Random();
             // Массивы для случайного выбора
-            string[] firstNames = { "Иван", "Петр", "Анна", "Мария", "Алексей", "Елена", "Дмитрий", "Ольга" };
-            string[] lastNames = { "Иванов", "Петров", "Сидорова", "Кузнецова", "Смирнов", "Попова", "Волков", "Соколова" };
+            string[] firstNames = { "Иван", "Петр", "Анна", "Мария", 
+                "Алексей", "Елена", "Дмитрий", "Ольга" };
+            string[] lastNames = { "Иванов", "Петров", "Сидорова", 
+                "Кузнецова", "Смирнов", "Попова", "Волков", "Соколова" };
 
             // Выбираем случайные данные
             string firstName = firstNames[rnd.Next(firstNames.Length)];
             string lastName = lastNames[rnd.Next(lastNames.Length)];
-            int age = rnd.Next(18, 100);
+            int age = rnd.Next(0, 1000);
             Gender gender = (Gender)rnd.Next(0, 2);
             return new Person(firstName, lastName, age, gender);
         }
