@@ -116,17 +116,25 @@ namespace PersonLib
             // Ввод фамилии
             Console.Write("Введите фамилию: ");
             string lastName = Console.ReadLine();
-                                   
+
             // Ввод возраста с проверкой
+            Console.Write("Введите возраст: ");
             int age;
             while (true)
             {
-                Console.Write("Введите возраст: ");
-                age = int.Parse(Console.ReadLine());
+                // Проверка отсутствия символов
+                if (!int.TryParse(Console.ReadLine(), out age))
+                {
+                    Console.WriteLine("Ошибка: возраст должен быть" +
+                        " числом. Попробуйте снова.");
+                    continue;
+                }
 
+                // Проверка неотрицательного возраста
                 if (age < 0)
                 {
-                    Console.WriteLine("Ошибка: возраст не может быть отрицательным. Попробуйте снова.");
+                    Console.WriteLine("Ошибка: возраст не может " +
+                        "быть отрицательным. Попробуйте снова.");
                     continue;
                 }
                 break;
