@@ -39,6 +39,7 @@ namespace PersonLib
             }
             set
             {
+                //TODO: add validation for language
                 if (!IsValidName(value))
                 {
                     throw new ArgumentException("Некорректное имя.",
@@ -92,6 +93,7 @@ namespace PersonLib
             }
             set
             {
+                //TODO: validation
                 if (!IsNonNegativeAge(value))
                 {
                     throw new ArgumentException("Возраст не может быть" +
@@ -170,6 +172,7 @@ namespace PersonLib
             return string.Concat(parts);
         }
 
+        //TODO: remove
         /// <summary>
         /// Проверка отсутствия строковых символов в возрасте
         /// </summary>

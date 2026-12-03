@@ -9,6 +9,7 @@ namespace BastryginOOP
     /// </summary>
     internal class Program
     {
+        //TODO: XML
         private static void Main(string[] args)
         {
 
@@ -123,6 +124,7 @@ namespace BastryginOOP
         /// </summary>
         private static void PrintPerson(Person person)
         {
+            //TODO: RSDN
             Console.WriteLine($"Имя: {person.FirstName}, Фамилия: {person.LastName}, " +
                 $"Возраст: {person.Age}, Пол: {Translation.GenderString(person.Gender)}");
         }

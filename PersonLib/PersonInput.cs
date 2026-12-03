@@ -27,6 +27,7 @@ namespace PersonLib
                 {
                     break;
                 }
+                //TODO: duplication
                 Console.WriteLine("Ошибка: Допустимы только русские " +
                     "и английские буквы, дефис. Попробуйте снова.");
             }
@@ -39,8 +40,9 @@ namespace PersonLib
                 lastName = Console.ReadLine();
                 if (Person.IsValidName(lastName) is false)
                 {
+                    //TODO: duplication
                     Console.WriteLine("Ошибка: Допустимы только русские " +
-                    "и английские буквы, дефис. Попробуйте снова.");
+                        "и английские буквы, дефис. Попробуйте снова.");
                     continue;
                 }
 
@@ -48,6 +50,7 @@ namespace PersonLib
                 {
                     break;
                 }
+                //TODO: duplication
                 Console.WriteLine("Ошибка: Имя и фамилия должны " +
                     "быть на одном языке. Попробуйте снова.");
             }
@@ -80,6 +83,7 @@ namespace PersonLib
             {
                 Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
                 string genderInput = Console.ReadLine();
+                //TODO: switch-case
                 if (genderInput == "1")
                 {
                     gender = Gender.Male;
