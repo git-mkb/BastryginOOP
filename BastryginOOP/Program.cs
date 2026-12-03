@@ -9,6 +9,9 @@ namespace BastryginOOP
     /// </summary>
     internal class Program
     {
+        /// <summary>
+        /// Метод Main, описывающий логику работы программы
+        /// </summary>
         private static void Main(string[] args)
         {
             // Создание 2 пустых списков (на массивах, через PersonList)
@@ -122,8 +125,10 @@ namespace BastryginOOP
         /// </summary>
         private static void PrintPerson(Person person)
         {
-            Console.WriteLine($"Имя: {person.FirstName}, Фамилия: {person.LastName}, " +
-                $"Возраст: {person.Age}, Пол: {Translation.GenderString(person.Gender)}");
+            Console.WriteLine($"Имя: {person.FirstName}, " +
+                $"Фамилия: {person.LastName}, " +
+                $"Возраст: {person.Age}, " +
+                $"Пол: {Translation.GenderString(person.Gender)}");
         }
 
         /// <summary>
