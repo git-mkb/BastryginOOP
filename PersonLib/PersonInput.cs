@@ -17,57 +17,55 @@ namespace PersonLib
         {
             Console.WriteLine("\nПользовательский ввод данных!");
 
-            // Ввод имени с проверкой            
+            // Ввод имени            
             string firstName;
             while (true)
             {
                 Console.Write("Введите имя: ");
                 firstName = Console.ReadLine();
-                if (IsValidName(firstName) is true)
+                if (Person.IsValidName(firstName) is true)
                 {
-                    firstName = Title(firstName);
                     break;
                 }
                 Console.WriteLine("Ошибка: Допустимы только русские " +
                     "и английские буквы, дефис. Попробуйте снова.");
             }
 
-            // Ввод фамилии с проверкой            
+            // Ввод фамилии            
             string lastName;
             while (true)
             {
                 Console.Write("Введите фамилию: ");
                 lastName = Console.ReadLine();
-                if (IsValidName(lastName) is false)
+                if (Person.IsValidName(lastName) is false)
                 {
                     Console.WriteLine("Ошибка: Допустимы только русские " +
                     "и английские буквы, дефис. Попробуйте снова.");
                     continue;
                 }
 
-                if (IsSameLanguage(firstName, lastName) is true)
+                if (Person.IsSameLanguage(firstName, lastName) is true)
                 {
-                    lastName = Title(lastName);
                     break;
                 }
                 Console.WriteLine("Ошибка: Имя и фамилия должны " +
                     "быть на одном языке. Попробуйте снова.");
             }
 
-            // Ввод возраста с проверкой            
+            // Ввод возраста           
             int age;
             while (true)
             {
                 Console.Write("Введите возраст: ");
                 string input = Console.ReadLine();
-                if (!IsValidAge(input, out age))
+                if (!Person.IsValidAge(input, out age))
                 {
                     Console.WriteLine("Ошибка: возраст должен быть" +
                         " числом. Попробуйте снова.");
                     continue;
                 }
 
-                if (IsNonNegativeAge(age) is false)
+                if (Person.IsNonNegativeAge(age) is false)
                 {
                     Console.WriteLine("Ошибка: возраст не может быть" +
                         " отрицательным. Попробуйте снова.");
@@ -76,73 +74,30 @@ namespace PersonLib
                 break;
             }
 
-            // Ввод пола
-            Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
+            // Ввод пола            
             Gender gender;
-            string genderInput = Console.ReadLine();
-            if (genderInput == "1")
+            while (true)
             {
-                gender = Gender.Male;
-            }
-            else
-            {
-                gender = Gender.Female;
-            }
-            return new Person(firstName, lastName, age, gender);
-        }
-        /// <summary>
-        /// Проверка имени и фамилии на русские и английские буквы, дефис 
-        /// </summary>
-        private static bool
-            IsValidName(string input)
-        {
-            // Только русские и английские буквы, дефис
-            return Regex.IsMatch(input, @"^[А-Яа-яA-Za-z\-]+$");
-        }
-
-        /// <summary>
-        /// Проверка, что имя и фамилия на одном языке
-        /// </summary>
-        private static bool IsSameLanguage(string firstName, string lastName)
-        {
-            bool firstNameRussian = Regex.IsMatch(firstName, @"[А-Яа-я]");
-            bool lastNameRussian = Regex.IsMatch(lastName, @"[А-Яа-я]");
-            return firstNameRussian == lastNameRussian;
-        }
-
-        /// <summary>
-        /// Преобразование первой буквы имени и фамилии в заглавную
-        /// </summary>
-        private static string Title(string input)
-        {
-            // Разбиваем двойное имя/фамилию, сохраняя разделитель
-            string[] parts = Regex.Split(input, @"([\-])");
-            for (int i = 0; i < parts.Length; i++)
-            {
-                if (char.IsLetter(parts[i][0]))
+                Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
+                string genderInput = Console.ReadLine();
+                if (genderInput == "1")
                 {
-                    // Первая буква заглавная, остальные строчные
-                    parts[i] = char.ToUpper(parts[i][0]) +
-                        parts[i].Substring(1).ToLower();
+                    gender = Gender.Male;
+                    break;
+                }
+                else if (genderInput == "2")
+                {
+                    gender = Gender.Female;
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: введите 1 или 2. " +
+                        "Попробуйте снова.");
                 }
             }
-            return string.Concat(parts);
-        }
 
-        /// <summary>
-        /// Проверка отсутствия строковых символов в возрасте
-        /// </summary>
-        private static bool IsValidAge(string input, out int age)
-        {
-            return int.TryParse(input, out age);
-        }
-
-        /// <summary>
-        /// Проверка неотрицательности возраста
-        /// </summary>
-        private static bool IsNonNegativeAge(int age)
-        {
-            return age >= 0;
-        }
+            return new Person(firstName, lastName, age, gender);
+        }        
     }
 }
