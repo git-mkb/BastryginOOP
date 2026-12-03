@@ -12,6 +12,8 @@ namespace PersonLib
         /// Приватные поля для хранения данных
         /// </summary>
         private string _firstName;
+
+        //TODO: XML
         private string _lastName;
         private int _age;
         private Gender _gender;
@@ -27,6 +29,7 @@ namespace PersonLib
             }
             set
             {
+                //TODO: validation
                 _firstName = value;
             }
         }
@@ -42,6 +45,8 @@ namespace PersonLib
             }
             set
             {
+                //TODO: validation
+
                 _lastName = value;
             }
         }
@@ -57,6 +62,8 @@ namespace PersonLib
             }
             set
             {
+                //TODO: validation
+
                 _age = value;
             }
         }
@@ -103,6 +110,7 @@ namespace PersonLib
             Gender = gender;
         }
 
+        //TODO: refactor
         /// <summary>
         /// Считывание данных о человеке с клавиатуры
         /// </summary>

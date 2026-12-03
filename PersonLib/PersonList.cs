@@ -4,6 +4,7 @@ using System.Text;
 
 namespace PersonLib
 {
+    //TODO: XML
     public class PersonList
     {
         /// <summary>
@@ -90,6 +91,7 @@ namespace PersonLib
         {
             for (int i = 0; i < _count; i++)
             {
+                //TODO: comments
                 if (_items[i] == person) // Сравнение ссылок
                 {
                     return i;
@@ -106,6 +108,8 @@ namespace PersonLib
             _count = 0;
 
         }
+
+        //TODO: remove
         /// <summary>
         /// Вывод содержимого списка
         /// </summary>

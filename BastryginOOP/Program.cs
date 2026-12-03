@@ -9,7 +9,6 @@ namespace BastryginOOP
     {
         private static void Main(string[] args)
         {
-
             // Создание 2 пустых списков (массивов)
             PersonList list1 = new PersonList();
             PersonList list2 = new PersonList();
@@ -108,10 +107,10 @@ namespace BastryginOOP
             randomPerson.Print();
         }
 
-    /// <summary>
-    /// Вывод содержимого обновленных списков
-    /// </summary>   
-    private static void UpdateLists(PersonList list1, PersonList list2)
+        /// <summary>
+        /// Вывод содержимого обновленных списков
+        /// </summary>   
+        private static void UpdateLists(PersonList list1, PersonList list2)
         {
             Console.WriteLine("\nСписки были изменены, нажмите любую " +
                 "клавишу,чтобы увидеть обновленные списки!");
