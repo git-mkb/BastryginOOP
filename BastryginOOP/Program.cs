@@ -1,4 +1,5 @@
-﻿using PersonLib;
+﻿using System;
+using PersonLib;
 using System.Collections.Generic;
 
 namespace BastryginOOP
@@ -26,8 +27,10 @@ namespace BastryginOOP
             list2.Add(new Person("Елена", "Попова", 27, Gender.Female));
 
             // Вывод содержимого списков
-            list1.Print("Список 1:");
-            list2.Print("Список 2:");
+            Console.WriteLine("Список 1:");
+            PrintList(list2);
+            Console.WriteLine("\nСписок 2:");
+            PrintList(list2);
 
             // Добавление нового человека
             list1.Add(new Person("Дмитрий", "Волков", 40, Gender.Male));
@@ -95,18 +98,44 @@ namespace BastryginOOP
                 "любую клавишу");
             Console.ReadKey();
             Console.Clear();
-            Person newPerson = Person.ReadFromConsole();
-            Console.WriteLine("\nДобавлен новый человек:");
-            newPerson.Print();
+            Person newPerson = PersonInput.ReadFromConsole();
+            list2.Add(newPerson);
+            Console.WriteLine("\nУказан новый человек:");
+            PrintPerson(newPerson);
+            UpdateLists(list1, list2);
+            Console.WriteLine("\nНовый человек добавлен в Список 2.");
 
             // Случайный ввод данных
             Console.WriteLine("\nДля случайного ввода нажмите " +
                 "любую клавишу");
             Console.ReadKey();
             Console.Clear();
-            Person randomPerson = Person.GetRandomPerson();
-            Console.WriteLine("Случайный человек: ");
-            randomPerson.Print();
+            Person randomPerson = RandomPerson.GetRandomPerson();
+            list2.Add(randomPerson);
+            Console.WriteLine("\nСгенерирован новый человек: ");
+            PrintPerson(randomPerson);
+            UpdateLists(list1, list2);
+            Console.WriteLine("\nНовый человек добавлен в Список 2.");
+        }
+
+        /// <summary>
+        /// Вывод информации о человеке
+        /// </summary>
+        private static void PrintPerson(Person person)
+        {
+            Console.WriteLine($"Имя: {person.FirstName}, Фамилия: {person.LastName}, " +
+                $"Возраст: {person.Age}, Пол: {Translation.GenderString(person.Gender)}");
+        }
+
+        /// <summary>
+        /// Вывод списков
+        /// </summary>
+        private static void PrintList(List<Person> list)
+        {
+            foreach (Person p in list)
+            {
+                PrintPerson(p);
+            }
         }
 
         /// <summary>
@@ -115,12 +144,14 @@ namespace BastryginOOP
         private static void UpdateLists(List<Person> list1, List<Person> list2)
         {
             Console.WriteLine("\nСписки были изменены, нажмите любую " +
-                "клавишу,чтобы увидеть обновленные списки!");
+                    "клавишу,чтобы увидеть обновленные списки!");
             Console.ReadKey();
             Console.Clear();
             Console.WriteLine("Обновленные списки:");
-            list1.Print("Список 1:");
-            list2.Print("Список 2:");
-        }
+            Console.WriteLine("\nСписок 1:");
+            PrintList(list1);
+            Console.WriteLine("\nСписок 2:");
+            PrintList(list2);
+        }    
     }    
 }
