@@ -39,10 +39,15 @@ namespace PersonLib
             }
             set
             {
-                //TODO: add validation for language
                 if (!IsValidName(value))
                 {
-                    throw new ArgumentException("Некорректное имя.",
+                    throw new ArgumentException(ErrorInvalidFirstName,
+                        nameof(FirstName));
+                }
+                if (_lastName != null &&
+                    !IsSameLanguage(_lastName, value))
+                {
+                    throw new ArgumentException(ErrorLanguageMismatch, 
                         nameof(FirstName));
                 }
                 else
@@ -65,15 +70,15 @@ namespace PersonLib
             {
                 if (!IsValidName(value))
                 {
-                    throw new ArgumentException("Некорректная фамилия.",
+                    throw new ArgumentException(ErrorInvalidLastName,
                         nameof(LastName));
                 }
                     
                 if (_firstName != null && 
                     !IsSameLanguage(_firstName, value))
                 {
-                    throw new ArgumentException("Имя и фамилия должны быть" +
-                        " на одном языке.", nameof(LastName));
+                    throw new ArgumentException(ErrorLanguageMismatch,
+                        nameof(LastName));
                 }
                 else
                 {
@@ -93,11 +98,10 @@ namespace PersonLib
             }
             set
             {
-                //TODO: validation
-                if (!IsNonNegativeAge(value))
+                if (!IsRightAge(value))
                 {
-                    throw new ArgumentException("Возраст не может быть" +
-                        " отрицательным.", nameof(Age));                    
+                    throw new ArgumentException(ErrorWrongAge,
+                        nameof(Age));                    
                 }
                 else
                 {
@@ -172,21 +176,36 @@ namespace PersonLib
             return string.Concat(parts);
         }
 
-        //TODO: remove
         /// <summary>
-        /// Проверка отсутствия строковых символов в возрасте
+        /// Проверка допустимости возраста
         /// </summary>
-        public static bool IsValidAge(string input, out int age)
+        public static bool IsRightAge(int age)
         {
-            return int.TryParse(input, out age);
+            return age >= 0 && age <= 120;
         }
 
         /// <summary>
-        /// Проверка неотрицательности возраста
+        /// Ошибка корректности символов в имени
         /// </summary>
-        public static bool IsNonNegativeAge(int age)
-        {
-            return age >= 0;
-        }
+        public const string ErrorInvalidFirstName = "Ошибка: Некорректное" +
+            " имя. Допустимы только русские или английские буквы.";
+
+        /// <summary>
+        /// Ошибка корректности символов в фамилии
+        /// </summary>
+        public const string ErrorInvalidLastName = "Ошибка: Некорректная" +
+            " фамилия. Допустимы только русские или английские буквы.";
+
+        /// <summary>
+        /// Ошибка корректности языка имени и фамилии
+        /// </summary>
+        public const string ErrorLanguageMismatch = "Ошибка: Имя и фамилия" +
+            " должны быть на одном языке.";
+
+        /// <summary>
+        /// Ошибка возраста
+        /// </summary>
+        public const string ErrorWrongAge = "Ошибка: Возраст не может быть" +
+            " больше 120 лет или отрицательным.";
     }
 }

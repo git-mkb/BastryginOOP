@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace PersonLib
 {
     /// <summary>
-    /// Пуьличный класс ручного ввода персон
+    /// Публичный класс ручного ввода персон
     /// </summary>
     public static class PersonInput
     {
@@ -27,9 +27,7 @@ namespace PersonLib
                 {
                     break;
                 }
-                //TODO: duplication
-                Console.WriteLine("Ошибка: Допустимы только русские " +
-                    "и английские буквы, дефис. Попробуйте снова.");
+                Console.WriteLine(Person.ErrorInvalidFirstName);
             }
 
             // Ввод фамилии            
@@ -40,9 +38,7 @@ namespace PersonLib
                 lastName = Console.ReadLine();
                 if (Person.IsValidName(lastName) is false)
                 {
-                    //TODO: duplication
-                    Console.WriteLine("Ошибка: Допустимы только русские " +
-                        "и английские буквы, дефис. Попробуйте снова.");
+                    Console.WriteLine(Person.ErrorInvalidLastName);
                     continue;
                 }
 
@@ -50,9 +46,7 @@ namespace PersonLib
                 {
                     break;
                 }
-                //TODO: duplication
-                Console.WriteLine("Ошибка: Имя и фамилия должны " +
-                    "быть на одном языке. Попробуйте снова.");
+                Console.WriteLine(Person.ErrorLanguageMismatch);
             }
 
             // Ввод возраста           
@@ -61,17 +55,16 @@ namespace PersonLib
             {
                 Console.Write("Введите возраст: ");
                 string input = Console.ReadLine();
-                if (!Person.IsValidAge(input, out age))
+                if (!int.TryParse(input, out age))
                 {
                     Console.WriteLine("Ошибка: возраст должен быть" +
                         " числом. Попробуйте снова.");
                     continue;
                 }
 
-                if (Person.IsNonNegativeAge(age) is false)
+                if (Person.IsRightAge(age) is false)
                 {
-                    Console.WriteLine("Ошибка: возраст не может быть" +
-                        " отрицательным. Попробуйте снова.");
+                    Console.WriteLine(Person.ErrorWrongAge);
                     continue;
                 }
                 break;
@@ -83,24 +76,22 @@ namespace PersonLib
             {
                 Console.Write("Введите пол (1 - Мужской, 2 - Женский): ");
                 string genderInput = Console.ReadLine();
-                //TODO: switch-case
-                if (genderInput == "1")
+                switch (genderInput)
                 {
-                    gender = Gender.Male;
-                    break;
+                    case "1":
+                        gender = Gender.Male;
+                        break;
+                    case "2":
+                        gender = Gender.Female;
+                        break;
+                    default:
+                        Console.WriteLine("Ошибка: введите 1 или 2. Попробуйте снова.");
+                        continue;
                 }
-                else if (genderInput == "2")
-                {
-                    gender = Gender.Female;
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Ошибка: введите 1 или 2. " +
-                        "Попробуйте снова.");
-                }
+                break;
             }
 
+            // Новая персона
             return new Person(firstName, lastName, age, gender);
         }        
     }
